@@ -12,7 +12,7 @@ license = { text = "MIT" }
 dependencies = ["numpy>=1.23"]
 
 [project.optional-dependencies]
-backtest = ["quantsim @ git+https://github.com/hilothefunnydog123-coder/quantsim.git"]
+backtest = ["quantsim @ git+https://github.com/NeilGilani/quantsim.git"]
 dev = ["pytest>=7"]
 
 [project.scripts]

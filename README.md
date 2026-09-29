@@ -1,6 +1,6 @@
 # 📜 quantlang
 
-**A tiny programming language for trading strategies.** Hand-written lexer → recursive-descent parser → compile-time validator → interpreter, ~700 lines of Python with zero parsing dependencies. Programs compile into strategy objects that run on the [quantsim](https://github.com/hilothefunnydog123-coder/quantsim) backtesting engine — and a test proves the compiled output is **bitwise identical** to the equivalent hand-written Python strategy, all the way through a backtest.
+**A tiny programming language for trading strategies.** Hand-written lexer → recursive-descent parser → compile-time validator → interpreter, ~700 lines of Python with zero parsing dependencies. Programs compile into strategy objects that run on the [quantsim](https://github.com/NeilGilani/quantsim) backtesting engine — and a test proves the compiled output is **bitwise identical** to the equivalent hand-written Python strategy, all the way through a backtest.
 
 ```
 strategy "cautious momentum" {
@@ -17,7 +17,7 @@ Rules read top-down, first match wins, `otherwise` is mandatory (the compiler re
 ## 🚀 Quickstart
 
 ```bash
-pip install "quantlang[backtest] @ git+https://github.com/hilothefunnydog123-coder/quantlang.git"
+pip install "quantlang[backtest] @ git+https://github.com/NeilGilani/quantlang.git"
 
 quantlang check examples/golden_cross.ql
 quantlang backtest examples/golden_cross.ql --symbol SPY
@@ -25,13 +25,19 @@ quantlang repl        # evaluate indicator expressions interactively
 ```
 
 ```
-quantlang backtest — "golden cross" on SPY · 2,517 bars
+$ quantlang backtest examples/golden_cross.ql --csv demo-data.csv
+quantlang backtest — "golden cross" on demo-data.csv · 1,643 bars
 
 metric             strategy  buy & hold
 total return        +60.94%     +14.57%
+CAGR                 +7.58%      +2.11%
 Sharpe (rf=0)          0.72        0.22
 max drawdown        -21.35%     -58.19%
+exposure                61%        100%
+trades                   16           1
 ```
+
+*That run uses quantsim's bundled [`demo-data.csv`](https://github.com/NeilGilani/quantsim/blob/main/docs/demo-data.csv), a synthetic bull → crash → recovery series, so it works offline. `--symbol SPY` runs the same strategy on real data.*
 
 ## 🧠 Real compiler diagnostics
 

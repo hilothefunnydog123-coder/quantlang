@@ -37,7 +37,7 @@ def _backtest(args: argparse.Namespace) -> None:
         from quantsim.data import fetch, load_csv
     except ImportError:
         raise SystemExit("backtesting needs quantsim: pip install "
-                         "'git+https://github.com/hilothefunnydog123-coder/quantsim.git'")
+                         "'git+https://github.com/NeilGilani/quantsim.git'")
 
     if args.csv:
         series = load_csv(args.csv)
